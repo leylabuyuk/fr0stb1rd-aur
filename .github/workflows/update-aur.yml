@@ -31,9 +31,20 @@ jobs:
     steps:
       - name: Install tools
         run: |
+          pacman-key --init
+          pacman-key --populate archlinux
           pacman -Syu --noconfirm --needed git openssh nvchecker pacman-contrib libarchive python
 
-      - uses: actions/checkout@v4
+      # actions/checkout is not used on purpose: it always creates a SHA-1 repo
+      # and fails on SHA-256 repositories ("couldn't find remote ref <64 hex chars>").
+      # A plain git clone detects the object format of the remote by itself.
+      - name: Checkout
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global --add safe.directory '*'
+          git clone --branch "$GITHUB_REF_NAME" \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
       - name: Prepare environment
         env:
@@ -45,7 +56,7 @@ jobs:
           git config --global --add safe.directory '*'
           git config --global user.name  "fr0stb1rd"
           git config --global user.email "fr0stb1rd@proton.me"
-
+          
           # AUR SSH key
           install -d -m 700 ~/.ssh
           printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > ~/.ssh/aur
