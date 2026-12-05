@@ -92,6 +92,9 @@ sync_aur() {
 
   find "$clone" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
   (cd "$dir" && git ls-files -z --cached --others --exclude-standard | xargs -0 -r cp --parents -t "$clone")
+  # AUR files are plain 644; the repo may track some with the executable bit
+  # (e.g. committed from Windows/WSL), which would show up as mode-only diffs.
+  find "$clone" -path "$clone/.git" -prune -o -type f -exec chmod 644 {} +
 
   # AUR rules: no subdirectories, no file larger than 250 kB (otherwise the
   # push is rejected by the AUR git hook with an obscure message).
@@ -157,7 +160,13 @@ process_pkg() {
     git -C "$ROOT" checkout -q -- "$dir"
     return 1
   fi
-  mv "$dir/.SRCINFO.new" "$dir/.SRCINFO"
+  # Overwrite in place so the file mode tracked by git is kept (mv would
+  # replace it with the builder's 644 and show a mode-only change).
+  if [[ -f "$dir/.SRCINFO" ]]; then
+    cat "$dir/.SRCINFO.new" > "$dir/.SRCINFO" && rm -f "$dir/.SRCINFO.new"
+  else
+    mv "$dir/.SRCINFO.new" "$dir/.SRCINFO"
+  fi
 
   pkgbase="$(sed -n 's/^pkgbase = //p' "$dir/.SRCINFO" | head -n1)"
   [[ -n "$pkgbase" ]] || { warn "$name: no pkgbase in .SRCINFO"; return 1; }
