@@ -32,6 +32,7 @@ trap 'rm -rf "$WORK"' EXIT
 export SRCDEST="$WORK/srcdest" BUILDDIR="$WORK/build" PKGDEST="$WORK/pkgdest"
 mkdir -p "$SRCDEST" "$BUILDDIR" "$PKGDEST" "$WORK/aur"
 chmod 777 "$SRCDEST" "$BUILDDIR" "$PKGDEST"   # the builder user must be able to write here
+chmod 711 "$WORK"                                # ...and to traverse mktemp's private 0700 directory
 
 KEYFILE="$WORK/keyfile.toml"
 {

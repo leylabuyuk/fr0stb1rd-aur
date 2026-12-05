@@ -33,7 +33,7 @@ jobs:
         run: |
           pacman-key --init
           pacman-key --populate archlinux
-          pacman -Syu --noconfirm --needed git openssh nvchecker pacman-contrib libarchive python
+          pacman -Syu --noconfirm --needed git openssh nvchecker pacman-contrib libarchive python python-packaging python-lxml
 
       # actions/checkout is not used on purpose: it always creates a SHA-1 repo
       # and fails on SHA-256 repositories ("couldn't find remote ref <64 hex chars>").
@@ -56,7 +56,6 @@ jobs:
           git config --global --add safe.directory '*'
           git config --global user.name  "fr0stb1rd"
           git config --global user.email "fr0stb1rd@proton.me"
-          
           # AUR SSH key
           install -d -m 700 ~/.ssh
           printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > ~/.ssh/aur
