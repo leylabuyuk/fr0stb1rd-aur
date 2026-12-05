@@ -1,0 +1,5 @@
+[cwtch-bin]
+source = "gitea"
+host = "git.openprivacy.ca"
+gitea = "cwtch.im/cwtch-ui"
+prefix = "v"
