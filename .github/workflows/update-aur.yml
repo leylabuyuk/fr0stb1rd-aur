@@ -1,0 +1,76 @@
+name: Update AUR packages
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Only this package (directory name under src/). Empty = all."
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (push nothing anywhere)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-aur
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    timeout-minutes: 60
+
+    steps:
+      - name: Install tools
+        run: |
+          pacman -Syu --noconfirm --needed git openssh nvchecker pacman-contrib libarchive python
+
+      - uses: actions/checkout@v4
+
+      - name: Prepare environment
+        env:
+          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+        run: |
+          # makepkg refuses to run as root
+          useradd -m builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          git config --global --add safe.directory '*'
+          git config --global user.name  "fr0stb1rd"
+          git config --global user.email "fr0stb1rd@proton.me"
+
+          # AUR SSH key
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > ~/.ssh/aur
+          chmod 600 ~/.ssh/aur
+          ssh-keyscan -t ed25519,rsa aur.archlinux.org >> ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host aur.archlinux.org
+            User aur
+            IdentityFile ~/.ssh/aur
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Update packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AUR_GIT_NAME: ${{ vars.AUR_GIT_NAME }}
+          AUR_GIT_EMAIL: ${{ vars.AUR_GIT_EMAIL }}
+          ONLY: ${{ inputs.package }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: bash scripts/update.sh
+
+      # Runs even if the script failed (e.g. a single package broke) so that the
+      # commits of the packages that succeeded still reach GitHub.
+      - name: Push commits to GitHub
+        if: ${{ always() && !inputs.dry_run }}
+        run: |
+          git push || { git pull --rebase && git push; }
