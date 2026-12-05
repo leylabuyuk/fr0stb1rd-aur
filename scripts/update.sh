@@ -93,6 +93,17 @@ sync_aur() {
   find "$clone" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
   (cd "$dir" && git ls-files -z --cached --others --exclude-standard | xargs -0 -r cp --parents -t "$clone")
 
+  # AUR rules: no subdirectories, no file larger than 250 kB (otherwise the
+  # push is rejected by the AUR git hook with an obscure message).
+  if [[ -n "$(find "$clone" -mindepth 1 -maxdepth 1 -type d ! -name .git -print -quit)" ]]; then
+    warn "$pkgbase: package directory contains a subdirectory, AUR does not allow that"
+    return 1
+  fi
+  if [[ -n "$(find "$clone" -path "$clone/.git" -prune -o -type f -size +250000c -print -quit)" ]]; then
+    warn "$pkgbase: a file is larger than 250 kB, AUR does not allow that"
+    return 1
+  fi
+
   git -C "$clone" add -A
   if git -C "$clone" diff --cached --quiet; then
     log "AUR: already up to date"

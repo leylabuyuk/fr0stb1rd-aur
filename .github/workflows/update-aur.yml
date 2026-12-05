@@ -33,11 +33,14 @@ jobs:
         run: |
           pacman-key --init
           pacman-key --populate archlinux
-          pacman -Syu --noconfirm --needed git openssh nvchecker pacman-contrib libarchive python python-packaging python-lxml
+          pacman -Syu --noconfirm --needed git openssh nvchecker pacman-contrib libarchive python \
+            python-packaging python-lxml python-jq pyalpm python-awesomeversion
 
-      # actions/checkout is not used on purpose: it always creates a SHA-1 repo
-      # and fails on SHA-256 repositories ("couldn't find remote ref <64 hex chars>").
-      # A plain git clone detects the object format of the remote by itself.
+      # A plain git clone is used instead of actions/checkout: versions before
+      # v6.0.3 always created a SHA-1 repo and failed on SHA-256 repositories
+      # ("couldn't find remote ref <64 hex chars>"). Newer checkout versions
+      # (v6.0.3+, v7) fixed this, so `uses: actions/checkout@v7` also works now.
+      # git clone detects the object format of the remote by itself.
       - name: Checkout
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -56,16 +59,27 @@ jobs:
           git config --global --add safe.directory '*'
           git config --global user.name  "fr0stb1rd"
           git config --global user.email "fr0stb1rd@proton.me"
+
           # AUR SSH key
           install -d -m 700 ~/.ssh
           printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > ~/.ssh/aur
           chmod 600 ~/.ssh/aur
-          ssh-keyscan -t ed25519,rsa aur.archlinux.org >> ~/.ssh/known_hosts
+          # Pin the AUR host key: fingerprint published by Arch Linux
+          # (https://archlinux.org/news/aur-migration-new-ssh-hostkeys/)
+          ssh-keyscan -t ed25519 aur.archlinux.org > "$RUNNER_TEMP/aur_hostkey" 2>/dev/null
+          fp="$(ssh-keygen -lf "$RUNNER_TEMP/aur_hostkey" | awk '{print $2}')"
+          expected='SHA256:RFzBCUItH9LZS0cKB5UE6ceAYhBD5C8GeOBip8Z11+4'
+          if [ "$fp" != "$expected" ]; then
+            echo "::error::AUR SSH host key mismatch (got '$fp'). Compare with the fingerprints on https://aur.archlinux.org and update this workflow if AUR rotated its keys."
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/aur_hostkey" >> ~/.ssh/known_hosts
           cat > ~/.ssh/config <<EOF
           Host aur.archlinux.org
             User aur
             IdentityFile ~/.ssh/aur
             IdentitiesOnly yes
+            HostKeyAlgorithms ssh-ed25519
             StrictHostKeyChecking yes
           EOF
 
