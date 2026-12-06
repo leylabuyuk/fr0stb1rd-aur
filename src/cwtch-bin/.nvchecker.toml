@@ -2,4 +2,5 @@
 source = "gitea"
 host = "git.openprivacy.ca"
 gitea = "cwtch.im/cwtch-ui"
+use_max_tag = true
 prefix = "v"
