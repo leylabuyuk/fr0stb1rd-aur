@@ -1,6 +1,4 @@
 [cwtch-bin]
-source = "gitea"
-host = "git.openprivacy.ca"
-gitea = "cwtch.im/cwtch-ui"
-use_max_tag = true
-prefix = "v"
+source = "regex"
+url = "https://cwtch.im/download/"
+regex = 'releases/download/v([0-9]+\.[0-9]+\.[0-9]+)/cwtch-v'
