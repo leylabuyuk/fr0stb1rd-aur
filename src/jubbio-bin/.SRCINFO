@@ -8,7 +8,6 @@ pkgbase = jubbio-bin
 	depends = alsa-lib
 	depends = cairo
 	depends = dbus
-	depends = gcc-libs
 	depends = glib2
 	depends = glibc
 	depends = gtk3

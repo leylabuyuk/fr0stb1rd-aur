@@ -12,7 +12,6 @@ depends=(
     'alsa-lib'
     'cairo'
     'dbus'
-    'gcc-libs'
     'glib2'
     'glibc'
     'gtk3'
