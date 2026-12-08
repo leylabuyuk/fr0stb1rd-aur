@@ -1,12 +1,12 @@
-# Maintainer: fr0stb1rd@proton.me
+# Maintainer: fr0stb1rd <fr0stb1rd@proton.me>
 
 pkgname=open-suite-bin
 _name=open-suite
-pkgver=20261207.213215
+pkgver=20261208.045231
 pkgrel=1
 pkgdesc='Intercepting proxy and web app security testing suite'
 arch=('x86_64')
-url='https://github.com/scottsturrock/open-suite'
+url='https://github.com/open-web-security/open-suite'
 # Open Suite itself is AGPL-3.0 (the project states "v3.0", with no "or later").
 # The AppImage also carries its own runtime and tools under their own licences:
 # Temurin JDK (GPL-2.0 with Classpath Exception), OWASP ZAP (Apache-2.0),
@@ -59,7 +59,7 @@ _appimage="${pkgname}-${pkgver}-x86_64.AppImage"
 noextract=("${_appimage}")
 source=("${_appimage}::${url}/releases/download/${_tag}/opensuite-x86_64.appimage"
         'open-suite.desktop')
-sha256sums=('ed74ac62c7d3fd35176ef988b8d470e5a517b23f2832c7d76d9956e901ae6d48'
+sha256sums=('63a7a512a44807a72f33a6f1b6414335e3b10fa34118e346cd0286ce76de3a65'
             '7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d')
 
 prepare() {
