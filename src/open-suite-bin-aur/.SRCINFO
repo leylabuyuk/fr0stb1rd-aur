@@ -34,7 +34,6 @@ pkgbase = open-suite-bin
 	depends = nss
 	depends = pango
 	depends = systemd-libs
-	depends_aarch64 = chromium
 	optdepends = python: brands the testing browser window with the Open Suite icon
 	optdepends = xdg-utils: open links in the default browser
 	provides = open-suite=20261208.045231
@@ -48,6 +47,7 @@ pkgbase = open-suite-bin
 	source_x86_64 = open-suite-bin-20261208.045231-x86_64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261208-045231/opensuite-x86_64.appimage
 	sha256sums_x86_64 = 63a7a512a44807a72f33a6f1b6414335e3b10fa34118e346cd0286ce76de3a65
 	source_aarch64 = open-suite-bin-20261208.045231-aarch64.AppImage::https://github.com/open-web-security/open-suite/releases/download/20261208-045231/opensuite-aarch64.appimage
+	depends_aarch64 = chromium
 	sha256sums_aarch64 = 19889ab8c11f17c61228c1266b9e1c5d789e10c5df75bd378f549f18b6226455
 
 pkgname = open-suite-bin
