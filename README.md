@@ -22,7 +22,7 @@ Install any of them with your AUR helper, for example `yay -S <package>` or `par
 | --- | --- | --- | --- |
 | [`cwtch-bin`](https://aur.archlinux.org/packages/cwtch-bin) | Decentralized, privacy-preserving messaging client | [cwtch.im](https://cwtch.im) | ![AUR](https://img.shields.io/aur/version/cwtch-bin?label=) |
 | [`jadx-bin`](https://aur.archlinux.org/packages/jadx-bin) | Dex/APK to Java decompiler (CLI and GUI) | [skylot/jadx](https://github.com/skylot/jadx) | ![AUR](https://img.shields.io/aur/version/jadx-bin?label=) |
-| [`jubbio-bin`](https://aur.archlinux.org/packages/jubbio-bin) | Desktop client for the Jubbio chat and voice platform | [jubbio.com](https://jubbio.com) | ![AUR](https://img.shields.io/aur/version/jubbio-bin?label=) |
+| [`jubbio-bin`](https://aur.archlinux.org/packages/jubbio-bin) | Desktop client for the Jubbio chat and voice platform | [jubbio/jubbio](https://github.com/jubbio/jubbio) | ![AUR](https://img.shields.io/aur/version/jubbio-bin?label=) |
 | [`nchat-bin`](https://aur.archlinux.org/packages/nchat-bin) | Terminal messaging client (Telegram, WhatsApp, Signal) | [d99kris/nchat](https://github.com/d99kris/nchat) | ![AUR](https://img.shields.io/aur/version/nchat-bin?label=) |
 | [`nmail-bin`](https://aur.archlinux.org/packages/nmail-bin) | Terminal email client (IMAP/SMTP) | [d99kris/nmail](https://github.com/d99kris/nmail) | ![AUR](https://img.shields.io/aur/version/nmail-bin?label=) |
 | [`oget`](https://aur.archlinux.org/packages/oget) | Ollama model direct downloader and offline installer | [fr0stb1rd/oget](https://github.com/fr0stb1rd/oget) | ![AUR](https://img.shields.io/aur/version/oget?label=) |
