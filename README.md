@@ -34,13 +34,14 @@ Install any of them with your AUR helper, for example `yay -S <package>` or `par
 | [`rustatio-bin`](https://aur.archlinux.org/packages/rustatio-bin) | Cross-platform BitTorrent ratio management tool | [takitsu21/rustatio](https://github.com/takitsu21/rustatio) | ![AUR](https://img.shields.io/aur/version/rustatio-bin?label=) |
 | [`ruvio-bin`](https://aur.archlinux.org/packages/ruvio-bin) | Redis-compatible (RESP2) key-value server written in Rust | [salihcantekin/ruvio](https://github.com/salihcantekin/ruvio) | ![AUR](https://img.shields.io/aur/version/ruvio-bin?label=) |
 | [`subtitle-deduplicator`](https://aur.archlinux.org/packages/subtitle-deduplicator) | Removes duplicate entries from auto-generated SRT subtitles | [fr0stb1rd/subtitle-deduplicator](https://github.com/fr0stb1rd/subtitle-deduplicator) | ![AUR](https://img.shields.io/aur/version/subtitle-deduplicator?label=) |
+| [`untrunc-bin`](https://aur.archlinux.org/packages/untrunc-bin) | Restores damaged (truncated) mp4, m4v, mov and 3gp videos | [anthwlock/untrunc](https://github.com/anthwlock/untrunc) | ![AUR](https://img.shields.io/aur/version/untrunc-bin?label=) |
 
 Most `-bin` packages repackage the upstream project's official prebuilt releases.
 Each package keeps the license of the software it ships.
 
 ## How it works
 
-Every day at 03:17 UTC (and on demand), the workflow processes each directory under `src/`:
+Every day at 05:17 UTC (and on demand), the workflow processes each directory under `src/`:
 
 ```mermaid
 flowchart LR
