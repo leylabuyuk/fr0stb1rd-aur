@@ -1,6 +1,6 @@
 pkgbase = silkroad-linux-runtime-bin
 	pkgdesc = Silkroad Online compatibility layer and native launcher for Linux, prebuilt binaries
-	pkgver = 1.0.1
+	pkgver = 1.0.2
 	pkgrel = 1
 	url = https://github.com/leylabuyuk/silkroad-linux-runtime
 	arch = x86_64
@@ -19,6 +19,7 @@ pkgbase = silkroad-linux-runtime-bin
 	depends = libxinerama
 	depends = libxrandr
 	depends = libxrender
+	depends = libxft
 	depends = libgl
 	depends = fontconfig
 	depends = freetype2
@@ -38,11 +39,11 @@ pkgbase = silkroad-linux-runtime-bin
 	optdepends = vulkan-tools: vulkaninfo GPU diagnostics
 	optdepends = winetricks: optional extra runtime DLLs
 	optdepends = xdg-utils: .exe file association
-	provides = silkroad-linux-runtime=1.0.1
+	provides = silkroad-linux-runtime=1.0.2
 	conflicts = silkroad-linux-runtime
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/leylabuyuk/silkroad-linux-runtime/releases/download/v1.0.1/silkroad-linux-runtime-1.0.1-x86_64-linux.tar.gz
-	sha256sums_x86_64 = c8def92eacc83113d945f95ed6c72ce016feb104b94c988c17398261288d6373
+	source_x86_64 = https://github.com/leylabuyuk/silkroad-linux-runtime/releases/download/v1.0.2/silkroad-linux-runtime-1.0.2-x86_64-linux.tar.gz
+	sha256sums_x86_64 = 6876a521a6ed696201bcfba9cedd3eb83a73f230f4a00dff6d2048da119f8a07
 
 pkgname = silkroad-linux-runtime-bin
