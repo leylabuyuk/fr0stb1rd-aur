@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Open Suite
+Name=OSERT Suite
 GenericName=Intercepting Proxy
 Comment=Intercept, inspect, replay and scan HTTP and HTTPS traffic
-Exec=opensuite
-Icon=opensuite
+Exec=osertsuite
+Icon=osertsuite
 Terminal=false
 Categories=Development;Network;Security;
 Keywords=proxy;security;http;intercept;pentest;scanner;
-StartupWMClass=opensuite-ui-Main
+StartupWMClass=osertsuite-ui-Main

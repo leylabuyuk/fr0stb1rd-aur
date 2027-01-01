@@ -1,13 +1,13 @@
 # Maintainer: fr0stb1rd <fr0stb1rd@proton.me>
 
-pkgname=open-suite-bin
-_name=open-suite
-pkgver=20261231.101840
+pkgname=osert-suite-bin
+_name=osert-suite
+pkgver=20270101.200156
 pkgrel=1
 pkgdesc='Intercepting proxy and web app security testing suite'
 arch=('x86_64' 'aarch64')
-url='https://github.com/open-web-security/open-suite'
-# Open Suite itself is AGPL-3.0 (the project states "v3.0", with no "or later").
+url='https://github.com/osert-org/osert-suite'
+# OSERT Suite itself is AGPL-3.0 (the project states "v3.0", with no "or later").
 # The AppImage also carries its own runtime and tools under their own licences:
 # Temurin JDK (GPL-2.0 with Classpath Exception), OWASP ZAP (Apache-2.0),
 # Chromium (BSD-3-Clause and others), BouncyCastle and Brotli (MIT).
@@ -47,11 +47,12 @@ depends=(
 depends_aarch64=('chromium')
 makedepends=('libarchive')
 optdepends=(
-  'python: brands the testing browser window with the Open Suite icon'
+  'python: brands the testing browser window with the OSERT Suite icon'
   'xdg-utils: open links in the default browser'
 )
 provides=("${_name}=${pkgver}")
-conflicts=("${_name}")
+conflicts=("${_name}" 'open-suite' 'open-suite-bin')
+replaces=('open-suite-bin')
 # Everything in the AppImage is prebuilt: stripping would only risk breaking the
 # bundled JDK and Chromium and would not shrink anything useful.
 options=('!strip' '!debug')
@@ -62,12 +63,12 @@ _tag="${pkgver/./-}"
 _appimage="${pkgname}-${pkgver}-${CARCH}.AppImage"
 noextract=("${pkgname}-${pkgver}-x86_64.AppImage"
            "${pkgname}-${pkgver}-aarch64.AppImage")
-source=('open-suite.desktop')
-source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/${_tag}/opensuite-linux-x64.appimage")
-source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/${_tag}/opensuite-linux-arm64.appimage")
-sha256sums=('7d3d69acafc2cb434ef1231c852095bff9b850f666b6f9589308158d22e7d55d')
-sha256sums_x86_64=('53d171e2c1fde8fecf1c7d0d40772bdfe677a3c39e5fa0b93f24230289699112')
-sha256sums_aarch64=('92a58daba27720f5715ce7e4f5d284b3519d6836b463d9fd2254bd59a73017e0')
+source=('osert-suite.desktop')
+source_x86_64=("${pkgname}-${pkgver}-x86_64.AppImage::${url}/releases/download/${_tag}/osert-suite-linux-x64.appimage")
+source_aarch64=("${pkgname}-${pkgver}-aarch64.AppImage::${url}/releases/download/${_tag}/osert-suite-linux-arm64.appimage")
+sha256sums=('b818c0a678b592a386cd986b34ce540ea1d7b0ea0c09eb2a7313b8785100796f')
+sha256sums_x86_64=('85b2a45d0400ce8b370fa660bd234e54ebb7c68d207f07276e97423c2fd60040')
+sha256sums_aarch64=('765a6e4a086f62eac47a85838210b8f2be27c81eeadc3524e02d6139089eff2b')
 
 prepare() {
   cd "${srcdir}"
@@ -81,7 +82,7 @@ prepare() {
 
   # The release is identified by the jar inside it. If it does not match
   # pkgver, the tag in the source URL and the packaged build have drifted apart.
-  if [[ ! -f "squashfs-root/usr/lib/app/opensuite_${_tag}.jar" ]]; then
+  if [[ ! -f "squashfs-root/usr/lib/app/osertsuite_${_tag}.jar" ]]; then
     error "AppImage does not contain build ${_tag}; check pkgver and the release tag"
     return 1
   fi
@@ -103,19 +104,19 @@ package() {
 
   # Command in PATH (AppRun follows the symlink to find its real directory).
   install -d "${pkgdir}/usr/bin"
-  ln -s "/opt/${_name}/AppRun" "${pkgdir}/usr/bin/opensuite"
+  ln -s "/opt/${_name}/AppRun" "${pkgdir}/usr/bin/osertsuite"
 
   # Desktop entry.
-  install -Dm644 "${srcdir}/open-suite.desktop" \
-    "${pkgdir}/usr/share/applications/opensuite.desktop"
+  install -Dm644 "${srcdir}/osert-suite.desktop" \
+    "${pkgdir}/usr/share/applications/osertsuite.desktop"
 
   # Icons at every size the application ships, taken from the release jar.
   local _icons="${srcdir}/icons" _size
   install -d "${_icons}"
-  bsdtar -xf "${_root}/usr/lib/app/opensuite_${_tag}.jar" -C "${_icons}" \
-    'opensuite/ui/icons/*.png'
+  bsdtar -xf "${_root}/usr/lib/app/osertsuite_${_tag}.jar" -C "${_icons}" \
+    'osertsuite/ui/icons/*.png'
   for _size in 16 24 32 48 64 128 256; do
-    install -Dm644 "${_icons}/opensuite/ui/icons/opensuite_${_size}.png" \
-      "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/opensuite.png"
+    install -Dm644 "${_icons}/osertsuite/ui/icons/osertsuite_${_size}.png" \
+      "${pkgdir}/usr/share/icons/hicolor/${_size}x${_size}/apps/osertsuite.png"
   done
 }

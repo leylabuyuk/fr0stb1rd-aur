@@ -26,7 +26,7 @@ Install any of them with your AUR helper, for example `yay -S <package>` or `par
 | [`nchat-bin`](https://aur.archlinux.org/packages/nchat-bin) | Terminal messaging client (Telegram, WhatsApp, Signal) | [d99kris/nchat](https://github.com/d99kris/nchat) | ![AUR](https://img.shields.io/aur/version/nchat-bin?label=) |
 | [`nmail-bin`](https://aur.archlinux.org/packages/nmail-bin) | Terminal email client (IMAP/SMTP) | [d99kris/nmail](https://github.com/d99kris/nmail) | ![AUR](https://img.shields.io/aur/version/nmail-bin?label=) |
 | [`oget`](https://aur.archlinux.org/packages/oget) | Ollama model direct downloader and offline installer | [fr0stb1rd/oget](https://github.com/fr0stb1rd/oget) | ![AUR](https://img.shields.io/aur/version/oget?label=) |
-| [`open-suite-bin`](https://aur.archlinux.org/packages/open-suite-bin) | Intercepting proxy and web app security testing suite | [scottsturrock/open-suite](https://github.com/scottsturrock/open-suite) | ![AUR](https://img.shields.io/aur/version/open-suite-bin?label=) |
+| [`osert-suite-bin`](https://aur.archlinux.org/packages/osert-suite-bin) | Intercepting proxy and web app security testing suite | [osert-org/osert-suite](https://github.com/osert-org/osert-suite) | ![AUR](https://img.shields.io/aur/version/osert-suite-bin?label=) |
 | [`openhack-bin`](https://aur.archlinux.org/packages/openhack-bin) | Local AI security scanner for source code and authorized web app pentests | [openhackai/OpenHack](https://github.com/openhackai/OpenHack) | ![AUR](https://img.shields.io/aur/version/openhack-bin?label=) |
 | [`pdf-metadata-editor-bin`](https://aur.archlinux.org/packages/pdf-metadata-editor-bin) | Desktop app for viewing and editing PDF metadata | [zaro/pdf-metadata-editor](https://github.com/zaro/pdf-metadata-editor) | ![AUR](https://img.shields.io/aur/version/pdf-metadata-editor-bin?label=) |
 | [`pentestcode-bin`](https://aur.archlinux.org/packages/pentestcode-bin) | AI-powered autonomous penetration testing agent | [s0ld13rr/pentestcode](https://github.com/s0ld13rr/pentestcode) | ![AUR](https://img.shields.io/aur/version/pentestcode-bin?label=) |
@@ -118,7 +118,7 @@ The script uses the section named like the directory if there is one, otherwise 
 On Arch Linux, run a dry run for one or more packages (space-separated directory names):
 
 ```bash
-DRY_RUN=1 ONLY="open-suite-bin-aur" bash scripts/update.sh
+DRY_RUN=1 ONLY="osert-suite-bin-aur" bash scripts/update.sh
 ```
 
 When running as a non-root user, add `AS_BUILDER=""`. Set `GITHUB_TOKEN` to avoid GitHub API rate limits in nvchecker.
